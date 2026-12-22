@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wozia Client — PS5 & Bedrock Companion Dashboard</title>
+  <style>
+    :root {
+      --bg-main: #0f1115;
+      --bg-sidebar: #161920;
+      --bg-card: #1c2029;
+      --bg-input: #12151b;
+      --border: #2a303c;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #00ff66;
+      --accent-hover: #00cc52;
+      --danger: #ef4444;
+    }
+
+    body.high-contrast {
+      --bg-main: #000000;
+      --bg-sidebar: #000000;
+      --bg-card: #000000;
+      --bg-input: #000000;
+      --border: #ffffff;
+      --text-main: #ffffff;
+      --text-muted: #e2e8f0;
+    }
+
+    body.large-ui {
+      font-size: 115%;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    aside {
+      width: 250px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      padding: 0 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--text-main); }
+    .nav-btn.active {
+      background: rgba(0, 255, 102, 0.12);
+      color: var(--accent);
+      border-color: rgba(0, 255, 102, 0.35);
+    }
+
+    main {
+      flex: 1;
+      padding: 28px;
+      max-width: 1200px;
+      overflow-y: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 { margin-bottom: 14px; font-size: 1.1rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    input, select {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    input:focus, select:focus { outline: 1px solid var(--accent); }
+
+    .btn, .btn-outline, .btn-danger {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      transition: 0.15s;
+    }
+
+    .btn { background-color: var(--accent); color: #051b0e; }
+    .btn:hover { background-color: var(--accent-hover); }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+
+    .server-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-left: 6px;
+      font-weight: 700;
+    }
+    .status-online { background: rgba(0, 255, 102, 0.15); color: var(--accent); }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .mod-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.15s;
+      user-select: none;
+    }
+
+    .mod-card.enabled {
+      border-color: var(--accent);
+      background: rgba(0, 255, 102, 0.08);
+    }
+
+    .mod-cat {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .mod-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .mod-card.enabled .mod-dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-family: monospace;
+      color: var(--accent);
+    }
+
+    .crosshair-stage {
+      height: 160px;
+      background: radial-gradient(circle, #283040 0%, #101319 100%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    ol.setup-steps { padding-left: 20px; line-height: 1.7; color: var(--text-muted); }
+    ol.setup-steps strong { color: var(--text-main); }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      aside { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 12px; }
+      .brand { display: none; }
+      main { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside>
+    <div class="brand">WOZIA CLIENT <span>Bedrock & PS5 Companion</span></div>
+    <button class="nav-btn active" data-tab="ps5">PS5 Server Connect</button>
+    <button class="nav-btn" data-tab="modules">All Modules (111)</button>
+    <button class="nav-btn" data-tab="hud">HUD & Waypoints</button>
+    <button class="nav-btn" data-tab="utility">Bedrock Utilities</button>
+    <button class="nav-btn" data-tab="visual">Visual & Crosshair</button>
+    <button class="nav-btn" data-tab="access">Accessibility</button>
+  </aside>
+
+  <main>
+    <header>
+      <h2 id="pageTitle">PS5 Server Connection</h2>
+      <span style="font-size:0.85rem; color:var(--accent);">● Bedrock 1.21+ Ready</span>
+    </header>
+
+    <!-- TAB 1: PS5 SERVER CONNECTION -->
+    <section id="tab-ps5" class="tab-panel active">
+      <div class="card">
+        <h3>Saved Bedrock Servers</h3>
+        <form id="serverForm" class="row">
+          <input type="text" id="srvName" placeholder="Server Name (e.g. DonutSMP)" required>
+          <input type="text" id="srvIp" placeholder="Server IP / Address" required>
+          <input type="number" id="srvPort" value="19132" style="max-width:110px;" required>
+          <button type="submit" class="btn">+ Save Server</button>
+        </form>
+        <div id="serverList"></div>
+      </div>
+
+      <div class="card">
+        <h3>How to Join External Servers on PS5</h3>
+        <ol class="setup-steps">
+          <li>Open <strong>Settings &gt; Network &gt; Set Up Internet Connection</strong> on your PS5 and set Primary DNS to <strong>104.238.130.180</strong> (BedrockConnect) and Secondary DNS to <strong>1.1.1.1</strong>.</li>
+          <li>Launch <strong>Minecraft</strong> on your PS5, open the <strong>Servers</strong> tab, and join any featured server (such as The Hive) to open the <strong>BedrockConnect</strong> server list.</li>
+          <li>Select <strong>Connect to a Server</strong> and enter the IP and Port saved in your list above.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TAB 2: ALL MODULES (111) -->
+    <section id="tab-modules" class="tab-panel">
+      <div class="card">
+        <div class="row">
+          <input type="text" id="moduleSearch" placeholder="Search 111 modules (e.g., Fullbright, CPS, Keystrokes, Zoom)...">
+          <select id="moduleFilter" style="max-width: 180px;">
+            <option value="all">All Categories</option>
+            <option value="hud">HUD</option>
+            <option value="visual">Visual</option>
+            <option value="utility">Utility</option>
+            <option value="world">World</option>
+          </select>
+          <button type="button" class="btn-outline" id="disableAllBtn">Disable All</button>
+        </div>
+        <div class="module-grid" id="moduleGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HUD & WAYPOINTS -->
+    <section id="tab-hud" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Waypoint Manager</h3>
+          <form id="waypointForm" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+            <input type="text" id="wpName" placeholder="Waypoint Label (e.g. End Portal)" required>
