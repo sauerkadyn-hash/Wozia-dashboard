@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wozia Client — PS5 & Bedrock Companion Dashboard</title>
+  <title>Wozia Client — PS5 & Bedrock Companion</title>
   <style>
     :root {
       --bg-main: #0f1115;
@@ -14,331 +14,178 @@
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #00ff66;
-      --accent-hover: #00cc52;
       --danger: #ef4444;
     }
-
     body.high-contrast {
-      --bg-main: #000000;
-      --bg-sidebar: #000000;
-      --bg-card: #000000;
-      --bg-input: #000000;
-      --border: #ffffff;
-      --text-main: #ffffff;
-      --text-muted: #e2e8f0;
+      --bg-main: #000; --bg-sidebar: #000; --bg-card: #000; --bg-input: #000;
+      --border: #fff; --text-main: #fff; --text-muted: #e2e8f0;
     }
-
-    body.large-ui {
-      font-size: 115%;
-    }
-
+    body.large-ui { font-size: 115%; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      display: flex;
-      min-height: 100vh;
+    body { background: var(--bg-main); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; }
+    nav {
+      display: flex; overflow-x: auto; background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border); padding: 12px; gap: 8px;
+      position: sticky; top: 0; z-index: 10;
     }
-
-    aside {
-      width: 250px;
-      background-color: var(--bg-sidebar);
-      border-right: 1px solid var(--border);
-      padding: 20px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .brand {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--accent);
-      padding: 0 10px 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
-      letter-spacing: 0.5px;
-    }
-
-    .brand span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
     .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      text-align: left;
-      padding: 11px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: 0.15s;
-      white-space: nowrap;
+      background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
     }
-
-    .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--text-main); }
-    .nav-btn.active {
-      background: rgba(0, 255, 102, 0.12);
-      color: var(--accent);
-      border-color: rgba(0, 255, 102, 0.35);
-    }
-
-    main {
-      flex: 1;
-      padding: 28px;
-      max-width: 1200px;
-      overflow-y: auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .nav-btn.active { background: rgba(0, 255, 102, 0.14); color: var(--accent); border-color: rgba(0, 255, 102, 0.4); }
+    main { padding: 18px; max-width: 960px; width: 100%; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-
-    .card h3 { margin-bottom: 14px; font-size: 1.1rem; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    .row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .card h3 { margin-bottom: 12px; font-size: 1.08rem; }
+    .row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     input, select {
-      background-color: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      flex: 1;
-      min-width: 0;
+      background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);
+      padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; flex: 1; min-width: 0;
     }
-
-    input:focus, select:focus { outline: 1px solid var(--accent); }
-
     .btn, .btn-outline, .btn-danger {
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.9rem;
-      border: 1px solid transparent;
-      transition: 0.15s;
+      padding: 10px 14px; border-radius: 8px; font-weight: 600; cursor: pointer;
+      font-size: 0.9rem; border: 1px solid transparent;
     }
-
-    .btn { background-color: var(--accent); color: #051b0e; }
-    .btn:hover { background-color: var(--accent-hover); }
-
-    .btn-outline {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--text-main);
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: var(--danger);
-      border-color: rgba(239, 68, 68, 0.3);
-    }
-    .btn-danger:hover { background: var(--danger); color: #fff; }
-
+    .btn { background: var(--accent); color: #051b0e; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text-main); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
     .server-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 10px;
-      gap: 10px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center; padding: 12px;
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px;
+      margin-bottom: 10px; gap: 8px; flex-wrap: wrap;
     }
-
-    .status-pill {
-      font-size: 0.7rem;
-      padding: 2px 7px;
-      border-radius: 99px;
-      margin-left: 6px;
-      font-weight: 700;
-    }
-    .status-online { background: rgba(0, 255, 102, 0.15); color: var(--accent); }
-
-    .module-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
-
+    .module-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; margin-top: 14px; }
     .mod-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: 0.15s;
-      user-select: none;
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
     }
-
-    .mod-card.enabled {
-      border-color: var(--accent);
-      background: rgba(0, 255, 102, 0.08);
-    }
-
-    .mod-cat {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-top: 3px;
-    }
-
-    .mod-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--border);
-    }
-    .mod-card.enabled .mod-dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-
-    .switch-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .result-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      padding: 12px;
-      border-radius: 8px;
-      margin-top: 12px;
-      font-family: monospace;
-      color: var(--accent);
-    }
-
-    .crosshair-stage {
-      height: 160px;
-      background: radial-gradient(circle, #283040 0%, #101319 100%);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
+    .mod-card.enabled { border-color: var(--accent); background: rgba(0, 255, 102, 0.1); }
+    .mod-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+    .mod-card.enabled .mod-dot { background: var(--accent); }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .result-box { background: var(--bg-input); border: 1px solid var(--border); padding: 12px; border-radius: 8px; margin-top: 10px; font-family: monospace; color: var(--accent); }
+    .crosshair-stage { height: 140px; background: #101319; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
     ol.setup-steps { padding-left: 20px; line-height: 1.7; color: var(--text-muted); }
     ol.setup-steps strong { color: var(--text-main); }
-
-    @media (max-width: 768px) {
-      body { flex-direction: column; }
-      aside { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 12px; }
-      .brand { display: none; }
-      main { padding: 16px; }
-    }
   </style>
 </head>
 <body>
-
-  <aside>
-    <div class="brand">WOZIA CLIENT <span>Bedrock & PS5 Companion</span></div>
-    <button class="nav-btn active" data-tab="ps5">PS5 Server Connect</button>
-    <button class="nav-btn" data-tab="modules">All Modules (111)</button>
-    <button class="nav-btn" data-tab="hud">HUD & Waypoints</button>
-    <button class="nav-btn" data-tab="utility">Bedrock Utilities</button>
-    <button class="nav-btn" data-tab="visual">Visual & Crosshair</button>
-    <button class="nav-btn" data-tab="access">Accessibility</button>
-  </aside>
+  <nav id="topNav">
+    <button type="button" class="nav-btn active" onclick="switchTab('ps5', this)">PS5 Servers</button>
+    <button type="button" class="nav-btn" onclick="switchTab('modules', this)">All Modules (111)</button>
+    <button type="button" class="nav-btn" onclick="switchTab('hud', this)">HUD & Waypoints</button>
+    <button type="button" class="nav-btn" onclick="switchTab('utility', this)">Utilities</button>
+    <button type="button" class="nav-btn" onclick="switchTab('visual', this)">Crosshair</button>
+    <button type="button" class="nav-btn" onclick="switchTab('access', this)">Accessibility</button>
+  </nav>
 
   <main>
     <header>
       <h2 id="pageTitle">PS5 Server Connection</h2>
-      <span style="font-size:0.85rem; color:var(--accent);">● Bedrock 1.21+ Ready</span>
+      <span style="font-size:0.8rem; color:var(--accent);">● Bedrock 1.21+</span>
     </header>
 
-    <!-- TAB 1: PS5 SERVER CONNECTION -->
     <section id="tab-ps5" class="tab-panel active">
       <div class="card">
         <h3>Saved Bedrock Servers</h3>
         <form id="serverForm" class="row">
-          <input type="text" id="srvName" placeholder="Server Name (e.g. DonutSMP)" required>
-          <input type="text" id="srvIp" placeholder="Server IP / Address" required>
-          <input type="number" id="srvPort" value="19132" style="max-width:110px;" required>
-          <button type="submit" class="btn">+ Save Server</button>
+          <input type="text" id="srvName" placeholder="Server Name" required>
+          <input type="text" id="srvIp" placeholder="Server IP" required>
+          <input type="number" id="srvPort" value="19132" style="max-width:95px;" required>
+          <button type="submit" class="btn">+ Add</button>
         </form>
         <div id="serverList"></div>
       </div>
-
       <div class="card">
-        <h3>How to Join External Servers on PS5</h3>
+        <h3>PS5 DNS Setup (BedrockConnect)</h3>
         <ol class="setup-steps">
-          <li>Open <strong>Settings &gt; Network &gt; Set Up Internet Connection</strong> on your PS5 and set Primary DNS to <strong>104.238.130.180</strong> (BedrockConnect) and Secondary DNS to <strong>1.1.1.1</strong>.</li>
-          <li>Launch <strong>Minecraft</strong> on your PS5, open the <strong>Servers</strong> tab, and join any featured server (such as The Hive) to open the <strong>BedrockConnect</strong> server list.</li>
-          <li>Select <strong>Connect to a Server</strong> and enter the IP and Port saved in your list above.</li>
+          <li>Set PS5 Primary DNS to <strong>104.238.130.180</strong> and Secondary DNS to <strong>1.1.1.1</strong>.</li>
+          <li>Launch <strong>Minecraft</strong>, go to <strong>Servers</strong>, and join <strong>The Hive</strong> to open BedrockConnect.</li>
+          <li>Select <strong>Connect to a Server</strong> and enter your saved IP & Port.</li>
         </ol>
       </div>
     </section>
 
-    <!-- TAB 2: ALL MODULES (111) -->
     <section id="tab-modules" class="tab-panel">
       <div class="card">
         <div class="row">
-          <input type="text" id="moduleSearch" placeholder="Search 111 modules (e.g., Fullbright, CPS, Keystrokes, Zoom)...">
-          <select id="moduleFilter" style="max-width: 180px;">
-            <option value="all">All Categories</option>
+          <input type="text" id="moduleSearch" placeholder="Search 111 modules..." oninput="renderModules()">
+          <select id="moduleFilter" style="max-width:130px;" onchange="renderModules()">
+            <option value="all">All</option>
             <option value="hud">HUD</option>
             <option value="visual">Visual</option>
             <option value="utility">Utility</option>
             <option value="world">World</option>
           </select>
-          <button type="button" class="btn-outline" id="disableAllBtn">Disable All</button>
+          <button type="button" class="btn-outline" onclick="enabledMods.clear(); renderModules();">Off All</button>
         </div>
         <div class="module-grid" id="moduleGrid"></div>
       </div>
     </section>
 
-    <!-- TAB 3: HUD & WAYPOINTS -->
     <section id="tab-hud" class="tab-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h3>Waypoint Manager</h3>
-          <form id="waypointForm" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
-            <input type="text" id="wpName" placeholder="Waypoint Label (e.g. End Portal)" required>
+      <div class="card">
+        <h3>Waypoint Manager</h3>
+        <form id="waypointForm" class="row">
+          <input type="text" id="wpName" placeholder="Label" required>
+          <input type="number" id="wpX" placeholder="X" required>
+          <input type="number" id="wpY" placeholder="Y" required>
+          <input type="number" id="wpZ" placeholder="Z" required>
+          <select id="wpDim">
+            <option>Overworld</option><option>Nether</option><option>The End</option>
+          </select>
+          <button type="submit" class="btn">+ Save</button>
+        </form>
+        <div id="waypointList"></div>
+      </div>
+    </section>
+
+    <section id="tab-utility" class="tab-panel">
+      <div class="card">
+        <h3>Overworld / Nether Converter</h3>
+        <div class="row">
+          <input type="number" id="coordX" placeholder="X Coordinate">
+          <input type="number" id="coordZ" placeholder="Z Coordinate">
+        </div>
+        <div class="row">
+          <button type="button" class="btn" style="flex:1;" onclick="calcCoords(true)">To Nether (÷ 8)</button>
+          <button type="button" class="btn-outline" style="flex:1;" onclick="calcCoords(false)">To Overworld (× 8)</button>
+        </div>
+        <div class="result-box" id="coordResult">Enter X and Z coordinates above.</div>
+      </div>
+      <div class="card">
+        <h3>Stack & Shulker Calculator</h3>
+        <div class="row">
+          <input type="number" id="itemCount" placeholder="Total Items (e.g. 1728)">
+          <select id="stackSize" style="max-width:110px;">
+            <option value="64">64 Stack</option><option value="16">16 Stack</option><option value="1">1</option>
+          </select>
+        </div>
+        <button type="button" class="btn" style="width:100%;" onclick="calcShulkers()">Calculate</button>
+        <div class="result-box" id="stackResult">0 Shulkers, 0 Stacks, 0 Items</div>
+      </div>
+    </section>
+
+    <section id="tab-visual" class="tab-panel">
+      <div class="card">
+        <h3>Custom Crosshair Designer</h3>
+        <div class="crosshair-stage" id="crosshairStage"></div>
+        <div class="row">
+          <select id="chStyle" onchange="renderCrosshair()">
+            <option value="plus">Plus (+)</option><option value="dot">Dot (•)</option>
+            <option value="circle">Circle (○)</option><option value="x">X (×)</option>
+          </select>
+          <input type="color" id="chColor" value="#00ff66" style="max-width:60px;" oninput="renderCrosshair()">
+        </div>
+        <input type="range" id="chSize" min="8" max="40" value="20" style="width:100%;" oninput="renderCrosshair()">
+      </div>
+    </section>
+
+    <section id="tab-access" class="tab-panel">
+      <div class="card">
+        <h3>Accessibility Settings</h3>
+        <div class="switch-row">
+          <span>High Contrast Mode</span>
