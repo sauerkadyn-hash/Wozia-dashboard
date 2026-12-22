@@ -1,522 +1,422 @@
-:root {
---bg-main: #0f1115;
---bg-sidebar: #161920;
---bg-card: #1c2029;
---bg-input: #12151b;
---border: #2a303c;
---text-main: #f1f5f9;
---text-muted: #94a3b8;
---accent: #00ff66;
---accent-hover: #00cc52;
---danger: #ef4444;
-}
-body.high-contrast {
---bg-main: #000000;
---bg-sidebar: #000000;
---bg-card: #000000;
---bg-input: #000000;
---border: #ffffff;
---text-main: #ffffff;
---text-muted: #e2e8f0;
-}
-body.large-ui {
-font-size: 115%;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-body {
-background-color: var(--bg-main);
-color: var(--text-main);
-display: flex;
-min-height: 100vh;
-}
-aside {
-width: 250px;
-background-color: var(--bg-sidebar);
-border-right: 1px solid var(--border);
-padding: 20px 14px;
-display: flex;
-flex-direction: column;
-gap: 6px;
-flex-shrink: 0;
-}
-.brand {
-font-size: 1.35rem;
-font-weight: 800;
-color: var(--accent);
-padding: 0 10px 18px;
-border-bottom: 1px solid var(--border);
-margin-bottom: 10px;
-letter-spacing: 0.5px;
-}
-.brand span {
-display: block;
-font-size: 0.75rem;
-color: var(--text-muted);
-font-weight: 500;
-margin-top: 2px;
-}
-.nav-btn {
-background: transparent;
-border: 1px solid transparent;
-color: var(--text-muted);
-text-align: left;
-padding: 11px 14px;
-border-radius: 8px;
-cursor: pointer;
-font-size: 0.95rem;
-font-weight: 600;
-transition: 0.15s;
-white-space: nowrap;
-}
-.nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--text-main); }
-.nav-btn.active {
-background: rgba(0, 255, 102, 0.12);
-color: var(--accent);
-border-color: rgba(0, 255, 102, 0.35);
-}
-main {
-flex: 1;
-padding: 28px;
-max-width: 1200px;
-overflow-y: auto;
-}
-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 24px;
-padding-bottom: 14px;
-border-bottom: 1px solid var(--border);
-}
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
-.card {
-background-color: var(--bg-card);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 20px;
-margin-bottom: 20px;
-}
-.card h3 { margin-bottom: 14px; font-size: 1.1rem; }
-.grid-2 {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-gap: 20px;
-}
-.row {
-display: flex;
-gap: 10px;
-margin-bottom: 12px;
-flex-wrap: wrap;
-}
-input, select {
-background-color: var(--bg-input);
-border: 1px solid var(--border);
-color: var(--text-main);
-padding: 10px 12px;
-border-radius: 8px;
-font-size: 0.92rem;
-flex: 1;
-min-width: 0;
-}
-input:focus, select:focus { outline: 1px solid var(--accent); }
-.btn, .btn-outline, .btn-danger {
-padding: 10px 16px;
-border-radius: 8px;
-font-weight: 600;
-cursor: pointer;
-font-size: 0.9rem;
-border: 1px solid transparent;
-transition: 0.15s;
-}
-.btn { background-color: var(--accent); color: #051b0e; }
-.btn:hover { background-color: var(--accent-hover); }
-.btn-outline {
-background: transparent;
-border-color: var(--border);
-color: var(--text-main);
-}
-.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-.btn-danger {
-background: rgba(239, 68, 68, 0.15);
-color: var(--danger);
-border-color: rgba(239, 68, 68, 0.3);
-}
-.btn-danger:hover { background: var(--danger); color: #fff; }
-.server-item {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 12px;
-background: var(--bg-input);
-border: 1px solid var(--border);
-border-radius: 8px;
-margin-bottom: 10px;
-gap: 10px;
-flex-wrap: wrap;
-}
-.status-pill {
-font-size: 0.7rem;
-padding: 2px 7px;
-border-radius: 99px;
-margin-left: 6px;
-font-weight: 700;
-}
-.status-online { background: rgba(0, 255, 102, 0.15); color: var(--accent); }
-.module-grid {
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-gap: 12px;
-margin-top: 16px;
-}
-.mod-card {
-background: var(--bg-input);
-border: 1px solid var(--border);
-border-radius: 8px;
-padding: 14px;
-cursor: pointer;
-display: flex;
-justify-content: space-between;
-align-items: center;
-transition: 0.15s;
-user-select: none;
-}
-.mod-card.enabled {
-border-color: var(--accent);
-background: rgba(0, 255, 102, 0.08);
-}
-.mod-cat {
-font-size: 0.72rem;
-color: var(--text-muted);
-text-transform: uppercase;
-margin-top: 3px;
-}
-.mod-dot {
-width: 10px;
-height: 10px;
-border-radius: 50%;
-background: var(--border);
-}
-.mod-card.enabled .mod-dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-.switch-row {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 12px 0;
-border-bottom: 1px solid var(--border);
-}
-.result-box {
-background: var(--bg-input);
-border: 1px solid var(--border);
-padding: 12px;
-border-radius: 8px;
-margin-top: 12px;
-font-family: monospace;
-color: var(--accent);
-}
-.crosshair-stage {
-height: 160px;
-background: radial-gradient(circle, #283040 0%, #101319 100%);
-border: 1px solid var(--border);
-border-radius: 8px;
-margin-bottom: 14px;
-display: flex;
-align-items: center;
-justify-content: center;
-position: relative;
-}
-ol.setup-steps { padding-left: 20px; line-height: 1.7; color: var(--text-muted); }
-ol.setup-steps strong { color: var(--text-main); }
-@media (max-width: 768px) {
-body { flex-direction: column; }
-aside { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 12px; }
-.brand { display: none; }
-main { padding: 16px; }
-}
-
-
-WOZIA CLIENT Bedrock & PS5 Companion
-PS5 Server Connect
-All Modules (111)
-HUD & Waypoints
-Bedrock Utilities
-Visual & Crosshair
-Accessibility
-PS5 Server Connection
-● Bedrock 1.21+ Ready
-Saved Bedrock Servers
-
-
-
-
-+ Save Server
-
-
-How to Join External Servers on PS5
-1. Open Settings > Network > Set Up Internet Connection on your PS5 and set Primary DNS to 104.238.130.180 (BedrockConnect) and Secondary DNS to 1.1.1.1.
-2. Launch Minecraft on your PS5, open the Servers tab, and join any featured server (such as The Hive) to open the BedrockConnect server list.
-3. Select Connect to a Server and enter the IP and Port saved in your list above.
-All Categories
-HUD
-Visual
-Utility
-World
-
-Disable All
-
-
-Waypoint Manager
-
-
-
-
-
-
-
-Overworld
-Nether
-The End
-
-
-+ Add Waypoint
-
-
-Active HUD Elements
-
-Coordinates & Facing Direction
-
-
-
-FPS & Ping Counter
-
-
-
-Armor & Durability Status
-
-
-
-Potion Effect Timers
-
-
-
-Keystrokes & CPS Display
-
-
-
-Overworld / Nether Coordinate Converter
-
-
-
-
-
-To Nether (÷ 8)
-To Overworld (× 8)
-
-Enter X and Z coordinates above.
-Stack & Shulker Calculator
-
-
-
-64 Stack
-16 Stack
-Unstackable
-
-
-Calculate Storage
-0 Shulkers, 0 Stacks, 0 Items
-
-Custom Crosshair Designer
-
-
-
-Classic Plus (+)
-Center Dot (•)
-Target Circle (○)
-Diagonal Cross (×)
-
-
-Crosshair Size
-Render & Lighting Presets
-
-Fullbright (Max Gamma)
-
-
-
-No Fog / Clear Water
-
-
-
-Chunk Borders Overlay
-
-
-
-Low Fire Shield
-
-
-
-Dashboard Accessibility Settings
-
-
-High Contrast Mode
-Pure black surfaces with crisp white borders
-
-
-
-
-
-Large UI Scaling (115%)
-Increases font size and button padding for couch/TV viewing
-
-
-
-
-const titles = {
-ps5: 'PS5 Server Connection',
-modules: 'All Modules (111)',
-hud: 'HUD & Waypoints',
-utility: 'Bedrock Utilities',
-visual: 'Visual & Crosshair',
-access: 'Accessibility Settings'
-};
-function switchTab(tab, btn) {
-document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-btn.classList.add('active');
-document.getElementById('tab-' + tab).classList.add('active');
-document.getElementById('pageTitle').textContent = titles[tab];
-}
-let servers = JSON.parse(localStorage.getItem('wozia_servers')) || [
-{ name: 'The Hive (BedrockConnect Entry)', ip: 'geo.hivebedrock.network', port: 19132 },
-{ name: 'CubeCraft Games', ip: 'mco.cubecraft.net', port: 19132 }
-];
-function renderServers() {
-const list = document.getElementById('serverList');
-list.innerHTML = servers.map((s, i) => <div class="server-item"> <div> <strong>${s.name}</strong> <span class="status-pill status-online">SAVED</span> <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">${s.ip}:${s.port}</div> </div> <div style="display:flex; gap:8px;"> <button type="button" class="btn-outline" onclick="copyServer('${s.ip}', '${s.port}', this)">Copy IP:Port</button> <button type="button" class="btn-danger" onclick="deleteServer(${i})">Remove</button> </div> </div>).join('');
-localStorage.setItem('wozia_servers', JSON.stringify(servers));
-}
-window.copyServer = (ip, port, btn) => {
-navigator.clipboard.writeText(${ip}:${port});
-const orig = btn.textContent;
-btn.textContent = 'Copied!';
-setTimeout(() => btn.textContent = orig, 1200);
-};
-window.deleteServer = (index) => {
-servers.splice(index, 1);
-renderServers();
-};
-document.getElementById('serverForm').addEventListener('submit', (e) => {
-e.preventDefault();
-servers.push({
-name: document.getElementById('srvName').value.trim(),
-ip: document.getElementById('srvIp').value.trim(),
-port: Number(document.getElementById('srvPort').value) || 19132
-});
-e.target.reset();
-document.getElementById('srvPort').value = 19132;
-renderServers();
-});
-renderServers();
-const moduleNames = [
-["FPS Counter","hud"],["Ping Display","hud"],["CPS Counter","hud"],["Keystrokes","hud"],["Armor Status","hud"],
-["Potion Effects","hud"],["Coordinates","hud"],["Direction HUD","hud"],["Biome Display","hud"],["Server IP HUD","hud"],
-["Clock HUD","hud"],["Day Counter","hud"],["Combo Counter","hud"],["Reach Display","hud"],["Speedometer","hud"],
-["ToggleSprint","hud"],["ToggleSneak","hud"],["MiniMap","hud"],["Bossbar Customizer","hud"],["Scoreboard Editor","hud"],
-["Tablist Ping","hud"],["Item Counter","hud"],["Arrow Counter","hud"],["Totem Counter","hud"],["Saturation Bar","hud"],
-["Health Indicator","hud"],["Entity Count","hud"],["Memory Usage","hud"],
-["Fullbright","visual"],["Zoom","visual"],["Freelook","visual"],["Motion Blur","visual"],["Clear Water","visual"],
-["No Fog","visual"],["Low Fire","visual"],["No Hurt Cam","visual"],["Hitboxes","visual"],["Chunk Borders","visual"],
-["Item Physics","visual"],["3D Skins","visual"],["Cape Customizer","visual"],["Wings Cosmetics","visual"],["Enchant Glint","visual"],
-["Hit Color","visual"],["Damage Tint","visual"],["Time Changer","visual"],["Weather Changer","visual"],["Sky Overlay","visual"],
-["Block Overlay","visual"],["Crosshair Mod","visual"],["Particles Multiplier","visual"],["Blood Particles","visual"],["No Pumpkin Blur","visual"],
-["No Spyglass Overlay","visual"],["Smooth Lighting","visual"],["Entity Culling","visual"],["Chat Backgrounds","visual"],["Compact Chat","visual"],
-["Waypoint Manager","utility"],["AutoGG","utility"],["AutoTip","utility"],["Quick Play","utility"],["Nick Hider","utility"],
-["Stream Mode","utility"],["Chat Filter","utility"],["Anti-Spam","utility"],["Macro Keys","utility"],["Auto Text","utility"],
-["Screenshot Uploader","utility"],["Replay Mod","utility"],["Sound Muffler","utility"],["Note Block Helper","utility"],["Sign Search","utility"],
-["Container Search","utility"],["Inventory Move","utility"],["Mouse Tweaks","utility"],["Item Scroller","utility"],["Auto Reconnect","utility"],
-["Server Pinger","utility"],["Pack Organizer","utility"],["Profile Switcher","utility"],["Controller Bindings","utility"],["Deadzone Tuner","utility"],
-["Sens Multiplier","utility"],["Quick Drop","utility"],["Lock Slot","utility"],
-["Light Level Overlay","world"],["Spawn Radius","world"],["Slime Chunks","world"],["Village Bounds","world"],["Nether Portal Linker","world"],
-["Mob Spawner Range","world"],["Beacon Range","world"],["Conduit Range","world"],["Redstone Power HUD","world"],["Comparator Helper","world"],
-["Honey Level HUD","world"],["Crop Growth Stage","world"],["Composter Level","world"],["Cauldron Level","world"],["Brewing Timer","world"],
-["Furnace Progress","world"],["Anvil Cost Preview","world"],["Enchantment Preview","world"],["Trade Helper","world"],["Biome Borders","world"],
-["Structure Finder","world"],["Stronghold Triangulator","world"],["End City Grid","world"],["Ancient Debris Heatmap","world"],["Bastion Layout","world"],
-["Bedrock Fog Toggle","world"],["Void Grid","world"]
-];
-let enabledMods = new Set(JSON.parse(localStorage.getItem('wozia_mods') || '["Coordinates","FPS Counter","Fullbright","Low Fire"]'));
-function renderModules() {
-const q = document.getElementById('moduleSearch').value.toLowerCase();
-const cat = document.getElementById('moduleFilter').value;
-const filtered = moduleNames.filter(([name, c]) =>
-name.toLowerCase().includes(q) && (cat === 'all' || c === cat)
-);
-document.getElementById('moduleGrid').innerHTML = filtered.map(([name, c]) => {
-const active = enabledMods.has(name);
-return <div class="mod-card ${active ? 'enabled' : ''}" onclick="toggleMod('${name}')"> <div> <div style="font-weight:600; font-size:0.92rem;">${name}</div> <div class="mod-cat">${c}</div> </div> <div class="mod-dot"></div> </div>;
-}).join('');
-localStorage.setItem('wozia_mods', JSON.stringify([...enabledMods]));
-}
-window.toggleMod = (name) => {
-if (enabledMods.has(name)) enabledMods.delete(name);
-else enabledMods.add(name);
-renderModules();
-};
-renderModules();
-let waypoints = JSON.parse(localStorage.getItem('wozia_waypoints')) || [
-{ name: 'World Spawn', x: 0, y: 64, z: 0, dim: 'Overworld' }
-];
-function renderWaypoints() {
-const list = document.getElementById('waypointList');
-list.innerHTML = waypoints.map((w, i) => <div class="server-item"> <div> <strong>${w.name}</strong> <span class="status-pill status-online">${w.dim}</span> <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">X: ${w.x} | Y: ${w.y} | Z: ${w.z}</div> </div> <button type="button" class="btn-danger" onclick="deleteWaypoint(${i})">Delete</button> </div>).join('');
-localStorage.setItem('wozia_waypoints', JSON.stringify(waypoints));
-}
-window.deleteWaypoint = (i) => {
-waypoints.splice(i, 1);
-renderWaypoints();
-};
-document.getElementById('waypointForm').addEventListener('submit', (e) => {
-e.preventDefault();
-waypoints.push({
-name: document.getElementById('wpName').value.trim(),
-x: Number(document.getElementById('wpX').value),
-y: Number(document.getElementById('wpY').value),
-z: Number(document.getElementById('wpZ').value),
-dim: document.getElementById('wpDim').value
-});
-e.target.reset();
-renderWaypoints();
-});
-renderWaypoints();
-function calcCoords(toNether) {
-const x = Number(document.getElementById('coordX').value);
-const z = Number(document.getElementById('coordZ').value);
-document.getElementById('coordResult').textContent = toNether
-? Nether Portal Coords → X: ${Math.floor(x / 8)}, Z: ${Math.floor(z / 8)}
-: Overworld Portal Coords → X: ${x * 8}, Z: ${z * 8};
-}
-function calcShulkers() {
-const total = Math.max(0, Math.floor(Number(document.getElementById('itemCount').value)));
-const stackSize = Number(document.getElementById('stackSize').value);
-const shulkerCap = stackSize * 27;
-const shulkers = Math.floor(total / shulkerCap);
-const remAfterShulkers = total % shulkerCap;
-const stacks = Math.floor(remAfterShulkers / stackSize);
-const items = remAfterShulkers % stackSize;
-document.getElementById('stackResult').textContent = ${shulkers} Shulkers, ${stacks} Stacks, ${items} Items;
-}
-function renderCrosshair() {
-const style = document.getElementById('chStyle').value;
-const color = document.getElementById('chColor').value;
-const size = Number(document.getElementById('chSize').value);
-let svg = '';
-if (style === 'plus') {
-svg = <svg width="${size}" height="${size}" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20" stroke="${color}" stroke-width="2.5" stroke-linecap="square"/></svg>;
-} else if (style === 'dot') {
-svg = <svg width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="${color}"/></svg>;
-} else if (style === 'circle') {
-svg = <svg width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${color}" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="${color}"/></svg>;
-} else if (style === 'x') {
-svg = <svg width="${size}" height="${size}" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="${color}" stroke-width="2.5" stroke-linecap="square"/></svg>;
-}
-document.getElementById('crosshairStage').innerHTML = svg;
-}
-renderCrosshair();
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WoZia Client 3.0 — Bedrock Companion Dashboard</title>
+<style>
+  :root {
+    --bg-main: #08090b;
+    --bg-sidebar: #0e1014;
+    --bg-panel: #13161c;
+    --bg-input: #1a1e26;
+    --accent: #00ff66;
+    --accent-dim: rgba(0, 255, 102, 0.14);
+    --text-main: #eef0f4;
+    --text-muted: #8a92a6;
+    --border: #222733;
+    --danger: #ff3b5c;
+    --font-scale: 1;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    min-height: 100vh;
+    font-size: calc(15px * var(--font-scale));
+  }
+
+  body.high-contrast {
+    --bg-main: #000000;
+    --bg-sidebar: #050505;
+    --bg-panel: #0a0a0a;
+    --border: #ffffff;
+    --text-muted: #d0d4dc;
+  }
+
+  body.large-ui {
+    --font-scale: 1.15;
+  }
+
+  body.large-ui button,
+  body.large-ui input,
+  body.large-ui select {
+    padding: 13px 16px;
+  }
+
+  .sidebar {
+    width: 250px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 18px 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+
+  .brand-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--accent-dim);
+  }
+
+  .version-tag {
+    font-size: 0.72rem;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  .nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nav-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid transparent;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.15s ease;
+  }
+
+  .nav-btn:hover {
+    background: var(--bg-panel);
+    color: var(--text-main);
+  }
+
+  .nav-btn.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .main {
+    flex: 1;
+    padding: 26px 32px;
+    overflow-y: auto;
+    max-width: 1200px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .module-counter {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent);
+    border-radius: 6px;
+    padding: 18px;
+  }
+
+  .card h3 {
+    margin: 0 0 14px 0;
+    font-size: 1rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  input, select {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 10px 12px;
+    border-radius: 4px;
+    outline: none;
+    font-size: 0.92rem;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--accent);
+  }
+
+  button.btn {
+    background: var(--accent);
+    color: #050505;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+
+  button.btn:hover {
+    filter: brightness(1.12);
+  }
+
+  button.btn-outline {
+    background: var(--bg-input);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 7px 11px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button.btn-outline:hover {
+    background: var(--accent-dim);
+  }
+
+  button.btn-danger {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  button.btn-danger:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .server-form {
+    display: grid;
+    grid-template-columns: 1.4fr 1.8fr 0.9fr auto;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .server-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .status-pill {
+    font-size: 0.75rem;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: #222630;
+    color: var(--text-muted);
+    margin-left: 8px;
+  }
+
+  .status-online {
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .status-offline {
+    background: rgba(255, 59, 92, 0.15);
+    color: var(--danger);
+  }
+
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .module-toggle {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    padding: 11px 13px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .module-toggle.enabled {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .module-toggle span.tag {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .crosshair-stage {
+    height: 160px;
+    background: #090a0d;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+
+  .row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .result-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: var(--accent);
+    margin-top: 8px;
+  }
+
+  .switch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (max-width: 820px) {
+    body {
+      flex-direction: column;
+    }
+    .sidebar {
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .server-form {
+      grid-template-columns: 1fr;
+    }
+    .server-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-title">WOZIA CLIENT</span>
+      <span class="version-tag">v3.0</span>
+    </div>
+
+    <nav class="nav-group">
+      <button class="nav-btn active" data-tab="ps5" data-label="PS5 Server Connection">PS5 Connection <span>NEW</span></button>
+      <button class="nav-btn" data-tab="modules" data-label="All 111 Modules">All Modules <span>111</span></button>
+      <button class="nav-btn" data-tab="hud" data-label="HUD & Waypoints">HUD &amp; Waypoints</button>
+      <button class="nav-btn" data-tab="utility" data-label="Bedrock Utilities">Bedrock Utilities</button>
+      <button class="nav-btn" data-tab="visual" data-label="Visual & Crosshair">Visual &amp; Crosshair</button>
+      <button class="nav-btn" data-tab="access" data-label="Accessibility">Accessibility</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      Bedrock Companion Dashboard<br>
+      PS5 / Console Ready
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">PS5 Server Connection</h1>
+      <div class="module-counter" id="activeCounter">Active Modules: 0 / 111</div>
+    </div>
+
+    <!-- TAB 1: PS5 SERVER CONNECTION -->
+    <section id="tab-ps5" class="tab-panel active">
+      <div class="card" style="margin-bottom: 18px;">
+        <h3>Saved PS5 Servers (IP &amp; Port Storage)</h3>
+        <form class="server-form" id="serverForm">
+          <input type="text" id="srvName" placeholder="Server Name (e.g. Private SMP)" required>
+          <input type="text" id="srvIp" placeholder="Server Address / IP" required>
+          <input type="number" id="srvPort" placeholder="Port" value="19132" required>
+          <button type="submit" class="btn">+ Save Server</button>
+        </form>
+        <div id="serverList"></div>
+      </div>
+
+      <div class="card">
+        <h3>PS5 Connection Instructions (BedrockConnect DNS)</h3>
+        <ol style="color: var(--text-muted); line-height: 1.7; padding-left: 20px; margin: 0;">
+          <li>Open <strong>Settings &gt; Network &gt; Settings &gt; Set Up Internet Connection</strong> on your PS5.</li>
+          <li>Highlight your network, press the <strong>Options</strong> button, and open <strong>Advanced Settings</strong>.</li>
+          <li>Change <strong>DNS Settings</strong> to <strong>Manual</strong> and set Primary DNS to <code style="color:var(--accent)">104.238.130.180</code> and Secondary DNS to <code style="color:var(--accent)">1.1.1.1</code>.</li>
